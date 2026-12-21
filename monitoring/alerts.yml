@@ -1,0 +1,34 @@
+groups:
+  - name: resolveai_alerts
+    rules:
+      - alert: HighAgentLatency
+        expr: resolveai_agent_latency_avg_ms > 8000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Average autonomous agent latency exceeds 8s"
+
+      - alert: CriticalProactiveIncidents
+        expr: resolveai_incidents_active >= 3
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "3 or more active proactive customer incidents detected"
+
+      - alert: FailedBackgroundJobs
+        expr: resolveai_background_jobs_failed_total > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "One or more background jobs have failed"
+
+      - alert: HighMemoryUsage
+        expr: resolveai_process_resident_memory_bytes > 1073741824
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "ResolveAI Node process RSS exceeds 1 GB"

@@ -1,0 +1,39 @@
+version: "3.9"
+
+# LIGHTWEIGHT LAPTOP MODE — tuned for Windows Intel Core i7 / 16 GB RAM (~3-4 GB total footprint)
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: resolveai
+      POSTGRES_USER: resolveai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_env}
+    volumes:
+      - pgdata_lite:/var/lib/postgresql/data
+    mem_limit: 512m
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://resolveai:${POSTGRES_PASSWORD:-change_me_in_env}@postgres:5432/resolveai
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      JWT_SECRET: ${JWT_SECRET:-change_me_jwt_secret}
+    depends_on:
+      - postgres
+    mem_limit: 768m
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    mem_limit: 256m
+
+volumes:
+  pgdata_lite:

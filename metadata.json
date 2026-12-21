@@ -1,0 +1,6 @@
+{
+  "name": "ResolveAI",
+  "description": "AI-Powered Autonomous Customer Support and Intelligent Resolution Platform (Phase 1) with Customer, Agent, and Admin portals, PostgreSQL, and real-time WebSockets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,50 @@
+{
+  "title": "ResolveAI Phase 4 Observability",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total HTTP Requests",
+      "targets": [{ "expr": "resolveai_http_requests_total" }],
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Avg Agent Latency (ms)",
+      "targets": [{ "expr": "resolveai_agent_latency_avg_ms" }],
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Active Proactive Incidents",
+      "targets": [{ "expr": "resolveai_incidents_active" }],
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Pending Knowledge Gaps",
+      "targets": [{ "expr": "resolveai_knowledge_gaps_pending" }],
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "LLM Token Consumption",
+      "targets": [{ "expr": "resolveai_llm_tokens_total" }],
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Node.js RSS Memory (bytes)",
+      "targets": [{ "expr": "resolveai_process_resident_memory_bytes" }],
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 }
+    }
+  ]
+}
